@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wyrocznia: człowiek czy algorytm? · IHRL 2026/27</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<script>/* tryb jasny: ?jasny=1|0 (mapa), potem wybór zapisany w przeglądarce; przycisk ☀/☾ i klawisz J; w oknie W zgrany z prezentacją (postMessage w obie strony) */(()=>{const d=document.documentElement,q=new URLSearchParams(location.search).get('jasny');let on=q!==null?q==='1':(()=>{try{return localStorage.getItem('demo-jasny')==='1'}catch(e){return false}})();d.classList.toggle('jasny',on);const lab=()=>on?'☾ ciemny':'☀ jasny',set=v=>{on=v;d.classList.toggle('jasny',on);try{localStorage.setItem('demo-jasny',on?'1':'0')}catch(e){}const b=document.getElementById('trybBtn');if(b)b.textContent=lab();if(parent!==window)try{parent.postMessage({demoJasny:on},location.origin)}catch(e){}};addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&typeof e.data.demoJasny==='boolean'&&e.data.demoJasny!==on)set(e.data.demoJasny)});addEventListener('DOMContentLoaded',()=>{const b=document.createElement('button');b.id='trybBtn';b.type='button';b.title='Tryb jasny albo ciemny (J)';b.textContent=lab();b.onclick=()=>set(!on);d.append(b)});addEventListener('keydown',e=>{if(e.key.toLowerCase()==='j'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))set(!on)})})()</script><style>#trybBtn{position:fixed;top:10px;right:12px;z-index:2147483647;font:600 15px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;padding:7px 11px;background:#1b1622;color:#efe6d2;border:2px solid #4d4059;cursor:pointer;box-shadow:3px 3px 0 #0008}html.jasny #trybBtn{background:#f3ead6;color:#150f1b;border-color:#a49a8d;box-shadow:3px 3px 0 #0003}</style>
+<style>html.jasny{background:#ebe7f0}html.jasny body{filter:invert(1) hue-rotate(180deg) contrast(1.06)}</style>
+<script>/* powrót do prezentacji (strona otwarta sama, nie w oknie W): slajd z tym demem; lokalnie mapa.html, online strona kursu */addEventListener('DOMContentLoaded',()=>{if(window.top!==window)return;const p=location.pathname,m=p.match(/\/demo\/([\w-]+)\//);if(!m)return;const a=document.createElement('a');a.id='prezBtn';a.textContent='← Prezentacja';a.title='Wróć do slajdu z tym demem';a.href=(p.includes('/kurs/demo/')?'../../../mapa.html?odblokuj':'../../')+'#demo='+m[1];document.documentElement.append(a)})</script><style>#prezBtn{position:fixed;top:10px;right:118px;z-index:2147483647;font:600 15px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;padding:7px 11px;background:#1b1622;color:#efe6d2;border:2px solid #4d4059;box-shadow:3px 3px 0 #0008;text-decoration:none}html.jasny #prezBtn{background:#f3ead6;color:#150f1b;border-color:#a49a8d;box-shadow:3px 3px 0 #0003}</style>
+<style>
+:root{--bg:#141019;--ink:#1b1622;--deep:#0f0b14;--paper:#efe6d2;--parch:#ded0b2;--gold:#e0b950;--line:#4d4059;--muted:#ada290;--tak:#d67653;--nie:#7fb069;--p:#6fb7c9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.5 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+body.sala main{max-width:1500px;padding:14px 22px 30px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px}h1 span{color:var(--gold)}
+h2{font-size:20px;margin:18px 0 8px;color:var(--gold)}
+.sub{color:var(--muted);margin:0 0 12px;font-size:15px}
+.box{background:var(--ink);border:3px solid #150f1b;box-shadow:inset 0 0 0 2px #3a3048,6px 6px 0 #0008;padding:14px 16px;margin:0 0 16px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.nr{font-size:13px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+dl.cechy{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px;font-size:18px}
+dl.cechy dt{color:var(--muted)}dl.cechy dd{margin:0;color:var(--paper);font-weight:600}
+.odp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font-family:inherit}
+.odp2 button,.pasek button,.start{font-weight:600;font-size:16px;line-height:1.25;padding:12px 8px;background:var(--deep);color:var(--paper);border:2px solid var(--line);cursor:pointer}
+.odp2 button[data-v="1"]{border-color:var(--tak)}.odp2 button[data-v="0"]{border-color:var(--nie)}
+.odp2 button.on[data-v="1"]{background:var(--tak);color:#150f1b}.odp2 button.on[data-v="0"]{background:var(--nie);color:#150f1b}
+.start{border-color:var(--gold);width:100%;font-size:18px;margin:0 0 14px}
+button:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+#postep{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 118px 8px 0;margin:0 0 10px;border-bottom:2px solid var(--line);display:flex;gap:12px;align-items:center;font-size:15px}
+#postep .pas{flex:1;height:10px;background:var(--deep);border:2px solid var(--line)}#postep .pas i{display:block;height:100%;background:var(--gold);width:0}
+.wynik{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.wynik .box{margin:0;text-align:center}.wynik .big{font-size:40px;color:var(--gold);font-weight:700;line-height:1.1}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px dashed var(--line);padding:6px 5px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+td.ok{color:var(--nie)}td.zle{color:var(--tak)}
+.mac{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-size:13px;text-align:center;margin:8px 0 0}
+.mac div{padding:6px 4px;background:var(--deep);border:1px solid var(--line)}.mac .h{background:none;border:none;color:var(--muted)}
+.mac .zl{border-color:var(--tak)}
+a{color:var(--p);text-decoration:underline;text-underline-offset:3px}a:hover{color:var(--gold)}
+.uw{font-size:14px;color:var(--muted)}
+/* widok regresji */
+.regg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+.regg svg{width:100%;height:auto;display:block}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:6px}.leg b{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.regp label{display:block;margin:0 0 12px;font-size:17px}.regp input[type=range]{width:100%;accent-color:#e0b950}
+.regp .chk{display:flex;gap:8px;align-items:center}.regp .chk input{width:20px;height:20px;accent-color:#e0b950}
+.kp{display:flex;gap:8px;margin:0 0 12px}.kp button{font-weight:600;font-size:14px;padding:6px 10px;background:var(--deep);color:var(--paper);border:2px solid var(--line);cursor:pointer}.kp button.on{background:var(--gold);color:#150f1b}
+.wyn{border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}.wyn .big{font-size:48px;color:var(--gold);font-weight:700;line-height:1.1}
+.wzor ul{margin:6px 0 0;padding-left:18px;font-size:15px;line-height:1.45}
+.trf div{display:grid;grid-template-columns:minmax(0,22em) 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.trf i{display:block;height:16px;background:linear-gradient(90deg,var(--gold) var(--w),var(--deep) var(--w));border:1px solid var(--line)}
+.trf b{color:var(--gold)}
+@media (max-width:900px){.regg{grid-template-columns:1fr}.trf div{grid-template-columns:1fr}}
+.kwrg{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}.kwrbig{text-align:center}.kwrbig .big{font-size:56px;color:var(--gold);font-weight:700;line-height:1.1}
+.kwrs{width:100%;height:auto;display:block}.kwrsr{margin:2px 0 0;font-size:15px}.kwr .box{margin-bottom:10px;padding:10px 14px}
+.symb{font-size:13px;letter-spacing:2px;color:#150f1b;background:var(--gold);padding:4px 8px;font-weight:700}
+@media (max-width:900px){.kwrg{grid-template-columns:1fr}}
+/* pracownia „sędzia z liczbą” */
+ul.rap{margin:0;padding-left:20px;font-size:16px;line-height:1.45}ul.rap li{margin:0 0 6px}
+.rapc{margin-top:12px;border:2px solid #d67653;padding:10px 12px}.rapc p{margin:0}
+.raport{border-color:#d67653;box-shadow:inset 0 0 0 2px #d67653,6px 6px 0 #0008}.big8{font-size:30px;font-weight:700;color:var(--tak);margin:0 6px}.big8.nis{color:var(--nie)}.kwyn .big{font-size:40px}
+input.mies{display:block;width:100%;font:inherit;font-size:26px;padding:8px 10px;margin:8px 0 12px;background:var(--deep);color:var(--paper);border:2px solid var(--line)}
+.kwyn{text-align:center}.kwyn .kgr{font-size:22px;color:var(--muted);letter-spacing:2px}.kwyn .big{font-size:52px;color:var(--gold);font-weight:700}
+/* widok sali (okno W) */
+#siatka{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sk{background:var(--ink);border:3px solid #150f1b;box-shadow:inset 0 0 0 2px #3a3048,5px 5px 0 #0008;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.sk:focus-visible{outline:3px solid var(--gold)}
+.sk dl.cechy{font-size:14px;line-height:1.3;gap:2px 8px;margin:0;flex:1;grid-template-columns:7.5em 1fr}
+.sk .ods{visibility:hidden;border-top:1px dashed var(--line);padding-top:4px;font-size:14px;line-height:1.4}
+.sk.on .ods{visibility:visible}.sk .ods .r{visibility:hidden}.sk.wszystko .ods .r{visibility:visible}
+.pasek{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.pasek button{font-size:14px;padding:8px 12px}
+@media (max-width:1100px){#siatka{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){#prezBtn{display:none}.wynik{grid-template-columns:1fr}h1{padding-right:112px}}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+/* Wyrocznia (30.11.2026): student zgaduje, czy 10 prawdziwych oskarżonych z hrabstwa Broward (Floryda, oceny 2013–2014) zostanie ponownie
+   oskarżonych w ciągu 2 lat, potem porównuje się z COMPAS. Dane: ProPublica, compas-scores-two-years.csv (filtr jak w analizie ProPublica),
+   bez imion i bez rasy; cechy jak w badaniu Dressel i Farid (2018). Wszystko w przeglądarce, nic nie jest wysyłane.
+   Widok telefonu: domyślny. Widok sali (okno W): ?sala; klik w kartę odsłania COMPAS, „Odsłoń rzeczywistość” pokazuje wynik. */
+const P=[{"plec": "K", "wiek": 23, "zarzut": "kradzież mienia większej wartości", "stopien": "F", "wczesniej": 0, "nieletni": 0, "compas": 2, "wrocil": false}, {"plec": "M", "wiek": 60, "zarzut": "jazda pod wpływem alkoholu", "stopien": "M", "wczesniej": 18, "nieletni": 0, "compas": 2, "wrocil": true}, {"plec": "M", "wiek": 21, "zarzut": "kradzież mienia większej wartości", "stopien": "F", "wczesniej": 1, "nieletni": 0, "compas": 10, "wrocil": true}, {"plec": "K", "wiek": 40, "zarzut": "posiadanie kokainy", "stopien": "F", "wczesniej": 0, "nieletni": 0, "compas": 2, "wrocil": false}, {"plec": "M", "wiek": 23, "zarzut": "posiadanie marihuany (do 20 g)", "stopien": "M", "wczesniej": 0, "nieletni": 0, "compas": 7, "wrocil": false}, {"plec": "M", "wiek": 44, "zarzut": "naruszenie zakazu zbliżania się (przemoc domowa)", "stopien": "M", "wczesniej": 0, "nieletni": 0, "compas": 5, "wrocil": false}, {"plec": "M", "wiek": 25, "zarzut": "posłużenie się podrobionym dokumentem", "stopien": "F", "wczesniej": 0, "nieletni": 0, "compas": 4, "wrocil": false}, {"plec": "M", "wiek": 26, "zarzut": "naruszenie nietykalności cielesnej", "stopien": "M", "wczesniej": 8, "nieletni": 0, "compas": 4, "wrocil": true}, {"plec": "M", "wiek": 21, "zarzut": "włamanie do pustego mieszkania", "stopien": "F", "wczesniej": 0, "nieletni": 0, "compas": 9, "wrocil": true}, {"plec": "M", "wiek": 40, "zarzut": "posiadanie marihuany (do 20 g)", "stopien": "M", "wczesniej": 23, "nieletni": 2, "compas": 6, "wrocil": true}];
+const PROG=5;   /* COMPAS: decyl 5–10 = średnie lub wysokie ryzyko → „wróci” (jak w analizie ProPublica) */
+const $=id=>document.getElementById(id),M=$('m'),SALA=new URLSearchParams(location.search).has('sala');
+const KLUCZ='wyrocznia-odp';
+let odp=(()=>{try{return JSON.parse(localStorage.getItem(KLUCZ)||'{}')}catch(e){return {}}})();
+const zapisz=()=>{try{localStorage.setItem(KLUCZ,JSON.stringify(odp))}catch(e){}};
+const STOP={F:'cięższe przestępstwo (felony)',M:'lżejsze przestępstwo (misdemeanor)'},STOPK={F:'cięższe (felony)',M:'lżejsze (misdemeanor)'};
+const cechy=(p,k)=>`<dl class="cechy"><dt>Płeć</dt><dd>${p.plec==='K'?'kobieta':'mężczyzna'}</dd><dt>Wiek</dt><dd>${p.wiek}</dd><dt>Zarzut</dt><dd>${p.zarzut}</dd><dt>Rodzaj</dt><dd>${(k?STOPK:STOP)[p.stopien]}</dd><dt>Wcześniejsze sprawy</dt><dd>${p.wczesniej}</dd><dt>Jako nieletni</dt><dd>${p.nieletni}</dd></dl>`;
+const compasTak=p=>p.compas>=PROG;
+const ZRODLA=`<p class="uw">Dane: ProPublica, <a href="https://github.com/propublica/compas-analysis" target="_blank" rel="noopener">compas-analysis</a> (hrabstwo Broward, Floryda, oceny z lat 2013–2014). „Wróci” oznacza nowe oskarżenie w ciągu dwóch lat, a nie udowodnione przestępstwo. Badanie: Dressel i Farid, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5777393/" target="_blank" rel="noopener">Science Advances 2018</a>.</p>`;
+
+function intro(){M.innerHTML=`<h1>Czy przewidzisz <span>lepiej niż algorytm?</span></h1>
+<p class="sub">IHRL 2026/27 · Wyrocznia Tejrezjasza · 30.11.2026</p>
+<div class="box"><p>Zobaczysz <b>10 prawdziwych osób</b> oskarżonych na Florydzie w latach 2013–2014. Bez imion, bez zdjęć, bez rasy.</p>
+<p>Przy każdej zgadnij: czy w ciągu <b>dwóch lat</b> ta osoba zostanie <b>ponownie oskarżona</b>?</p>
+<p>Na koniec porównasz się z <b>COMPAS</b>, programem, którego sądy w USA używają do oceny ryzyka powrotu do przestępstwa.</p>
+<p class="uw">Tyle samo informacji dostali uczestnicy badania Dressel i Farid (2018). Twoje odpowiedzi zostają w tej przeglądarce, nic nie jest wysyłane.</p></div>
+<button class="start" id="go">${Object.keys(odp).length?'Kontynuuj':'Zaczynam'}</button>${ZRODLA}`;
+ $('go').onclick=()=>{const i=P.findIndex((_,k)=>odp[k]===undefined);i<0?wyniki():karta(i)}}
+
+function karta(i){const p=P[i];M.innerHTML=`<div id="postep"><span>${i+1} z 10</span><span class="pas"><i style="width:${i*10}%"></i></span></div>
+<section class="box"><div class="nr">Osoba ${i+1} z 10</div>${cechy(p)}
+<p>Czy w ciągu 2 lat zostanie <b>ponownie oskarżona</b>?</p>
+<div class="odp2"><button type="button" data-v="1" class="${odp[i]===1?'on':''}">Tak, wróci</button><button type="button" data-v="0" class="${odp[i]===0?'on':''}">Nie wróci</button></div></section>
+<div class="pasek">${i>0?'<button type="button" id="wstecz">← Poprzednia</button>':''}</div>`;
+ M.querySelectorAll('.odp2 button').forEach(b=>b.onclick=()=>{odp[i]=+b.dataset.v;zapisz();const n=P.findIndex((_,k)=>odp[k]===undefined);n<0?wyniki():karta(n)});
+ if($('wstecz'))$('wstecz').onclick=()=>karta(i-1);scrollTo(0,0)}
+
+function macierz(pred){let tp=0,fp=0,fn=0,tn=0;P.forEach((p,i)=>{const t=pred(p,i);if(t&&p.wrocil)tp++;else if(t)fp++;else if(p.wrocil)fn++;else tn++});
+ return {ok:tp+tn,html:`<div class="mac"><div class="h"></div><div class="h">wrócił/a</div><div class="h">nie wrócił/a</div><div class="h">„wróci”</div><div>${tp} trafny alarm</div><div class="zl">${fp} fałszywy alarm</div><div class="h">„nie wróci”</div><div class="zl">${fn} przeoczenie</div><div>${tn} trafne „nie”</div></div>`}}
+
+function wyniki(){const ja=macierz((p,i)=>odp[i]===1),co=macierz(p=>compasTak(p));
+ M.innerHTML=`<h1>Ty <span>kontra COMPAS</span></h1>
+<div class="wynik"><div class="box"><div class="nr">Ty</div><div class="big">${ja.ok}/10</div>${ja.html}</div>
+<div class="box"><div class="nr">COMPAS</div><div class="big">${co.ok}/10</div>${co.html}</div></div>
+<div class="box"><p>COMPAS korzysta z odpowiedzi na <b>137 pytań</b>. Tu wynik 5–10 na skali 1–10 („średnie lub wysokie ryzyko”) liczymy jako „wróci”.</p>
+<p>W badaniu Dressel i Farid (2018) przeciętny uczestnik z internetu trafiał w <b>62%</b>, głos większości grupy w <b>67%</b>, COMPAS w <b>65%</b>. Prosta formuła z dwiema cechami (wiek i liczba wcześniejszych spraw) trafiała w <b>67%</b>.</p></div>
+<h2>Osoba po osobie</h2>
+<div class="box"><table><tr><th>#</th><th>Wiek, zarzut</th><th>Ty</th><th>COMPAS</th><th>Naprawdę</th></tr>
+${P.map((p,i)=>{const t=odp[i]===1,c=compasTak(p),w=p.wrocil;return `<tr><td>${i+1}</td><td>${p.wiek}, ${p.zarzut}</td><td class="${t===w?'ok':'zle'}">${t?'wróci':'nie wróci'}</td><td class="${c===w?'ok':'zle'}">${p.compas}/10 · ${c?'wróci':'nie'}</td><td>${w?'wrócił/a':'nie wrócił/a'}</td></tr>`}).join('')}
+</table></div>
+<div class="pasek"><button type="button" id="znowu">Zacznij od nowa</button></div>${ZRODLA}`;
+ $('znowu').onclick=()=>{odp={};zapisz();intro()};scrollTo(0,0)}
+
+function sala(){document.body.classList.add('sala');
+ M.innerHTML=`<div class="pasek"><h1 style="margin:0 12px 0 0">Wyrocznia: <span>10 osób, COMPAS i rzeczywistość</span></h1><button type="button" id="ods">Odsłoń rzeczywistość</button><button type="button" id="zak">Zakryj wszystko</button></div>
+<p class="sub">Klik w kartę: wynik COMPAS. „Odsłoń rzeczywistość”: czy osoba została ponownie oskarżona w ciągu 2 lat.</p>
+<div id="siatka">${P.map((p,i)=>`<div class="sk" tabindex="0"><div class="nr">Osoba ${i+1}</div>${cechy(p,1)}<div class="ods">COMPAS: <b>${p.compas}/10</b> → ${compasTak(p)?'„wróci”':'„nie wróci”'}<div class="r">Naprawdę: <b>${p.wrocil?'wrócił/a':'nie wrócił/a'}</b> ${compasTak(p)===p.wrocil?'✓':'✗'}</div></div></div>`).join('')}</div>${ZRODLA}`;
+ M.querySelectorAll('.sk').forEach(k=>{const t=()=>{if(k.classList.contains('wszystko'))return;k.classList.toggle('on')};k.onclick=t;k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+ $('ods').onclick=()=>M.querySelectorAll('.sk').forEach(k=>k.classList.add('on','wszystko'));
+ $('zak').onclick=()=>M.querySelectorAll('.sk').forEach(k=>k.classList.remove('on','wszystko'))}
+
+
+/* Widok ?regresja (okno W na slajdzie „Na czym polega predykcja?”): regresja logistyczna na 7214 osobach z danych ProPublica.
+   Współczynniki i odsetki w grupach policzone offline (fit_regresja.py); w pliku tylko agregaty, bez rekordów osób. */
+const G={"b2": [0.8999497071181555, -0.04777339507066048, 0.16035801722130721], "b3": [0.9642115192945823, -0.04762147033108837, 0.1570663150314999, -0.309728045879986], "acc2": 0.6772941502633768, "acc3": 0.6799279179373441, "accC": 0.6537288605489326, "n": 7214, "grupy": [{"nazwa": "poniżej 25 lat", "wiek_sr": 22.2, "pkt": [[0, 0.437, 632], [1, 0.534, 401], [2, 0.686, 204], [3, 0.766, 124], [4, 0.788, 52], [5, 0.914, 35], [6, 0.75, 28]], "n": 1529}, {"nazwa": "25–45 lat", "wiek_sr": 32.7, "pkt": [[0, 0.26, 1093], [1, 0.315, 720], [2, 0.389, 489], [3, 0.5, 326], [4, 0.571, 273], [5, 0.539, 243], [6, 0.63, 181], [7, 0.654, 153], [8, 0.679, 131], [9, 0.702, 114], [10, 0.823, 79], [11, 0.726, 73], [12, 0.705, 44], [13, 0.83, 53], [14, 0.69, 42], [15, 0.817, 208]], "n": 4222}, {"nazwa": "powyżej 45 lat", "wiek_sr": 54.2, "pkt": [[0, 0.165, 425], [1, 0.217, 276], [2, 0.265, 147], [3, 0.314, 118], [4, 0.276, 76], [5, 0.429, 56], [6, 0.455, 33], [7, 0.465, 43], [8, 0.5, 42], [9, 0.552, 29], [10, 0.615, 26], [12, 0.538, 26], [15, 0.694, 111]], "n": 1463}]};
+function regresja(){document.body.classList.add('sala','reg');
+ const st={wiek:30,spr:2,plec:false,kob:false};
+ const prob=(w,s,k,zp)=>{const b=zp?G.b3:G.b2;const z=b[0]+b[1]*w+b[2]*s+(zp?b[3]*(k?1:0):0);return 1/(1+Math.exp(-z))};
+ const KOL=['#d67653','#e0b950','#6fb7c9'],X=s=>60+s*44,Y=p=>380-p*340;
+ const pct=x=>Math.round(x*100);
+ M.innerHTML=`<div class="pasek"><h1 style="margin:0 12px 0 0">Regresja <span>na danych ProPublica</span></h1></div>
+<p class="sub">${G.n.toLocaleString('pl-PL')} osób z Florydy. Kropki: jaka część naprawdę została ponownie oskarżona w ciągu 2 lat. Linie: co przewiduje prosta formuła.</p>
+<div class="regg"><div class="box"><svg id="wyk" viewBox="0 0 760 436" role="img" aria-label="Wykres: odsetek ponownie oskarżonych według liczby wcześniejszych spraw i wieku, z krzywymi modelu"></svg>
+<div class="leg">${G.grupy.map((g,i)=>`<span><b style="background:${KOL[i]}"></b>${g.nazwa}</span>`).join('')}<span><b style="background:var(--paper);border-radius:50%"></b>wybrana osoba</span></div></div>
+<div class="box regp">
+<label>Wiek: <b id="lw"></b><input type="range" id="rw" min="18" max="70" value="30"></label>
+<label>Wcześniejsze sprawy: <b id="ls"></b><input type="range" id="rs" min="0" max="30" value="2"></label>
+<label class="chk"><input type="checkbox" id="cp"> Dodaj do formuły <b>płeć</b></label>
+<div id="kp" class="kp"><button type="button" data-k="0" class="on">mężczyzna</button><button type="button" data-k="1">kobieta</button></div>
+<div class="wyn"><div class="nr">Prawdopodobieństwo ponownego oskarżenia</div><div class="big" id="pp"></div><div id="wer"></div></div>
+<div class="wzor" id="wz"></div></div></div>
+<div class="box"><div class="nr">Ile trafia (te same ${G.n.toLocaleString('pl-PL')} osób, próg 50%)</div><div class="trf">
+<div><span>Formuła: wiek + wcześniejsze sprawy</span><i style="--w:${pct(G.acc2)}%"></i><b>${(G.acc2*100).toFixed(1).replace('.',',')}%</b></div>
+<div><span>Ta sama formuła + płeć</span><i style="--w:${pct(G.acc3)}%"></i><b>${(G.acc3*100).toFixed(1).replace('.',',')}%</b></div>
+<div><span>COMPAS (137 pytań)</span><i style="--w:${pct(G.accC)}%"></i><b>${(G.accC*100).toFixed(1).replace('.',',')}%</b></div></div>
+<p class="uw">Trafność formuły liczona na tych samych danych, na których ją dopasowano (bez osobnego zbioru testowego); w badaniu Dressel i Farid z testem: 66,8%. Dane: ProPublica, compas-analysis.</p></div>`;
+ const rysuj=()=>{const zp=st.plec;let s='';
+  for(let p=0;p<=1.0001;p+=.25)s+=`<line x1="60" x2="720" y1="${Y(p)}" y2="${Y(p)}" stroke="#4d4059" stroke-dasharray="3 4"/><text x="50" y="${Y(p)+5}" text-anchor="end" fill="#ada290" font-size="14">${Math.round(p*100)}%</text>`;
+  for(let k=0;k<=15;k+=3)s+=`<text x="${X(k)}" y="405" text-anchor="middle" fill="#ada290" font-size="14">${k===15?'15+':k}</text>`;
+  s+=`<text x="390" y="430" text-anchor="middle" fill="#ada290" font-size="13">wcześniejsze sprawy</text>`;
+  G.grupy.forEach((g,i)=>{let d='';for(let k=0;k<=15;k+=.25)d+=(k?'L':'M')+X(k).toFixed(1)+' '+Y(prob(g.wiek_sr,k,st.kob,zp)).toFixed(1);
+   s+=`<path d="${d}" fill="none" stroke="${KOL[i]}" stroke-width="3"/>`;
+   g.pkt.forEach(([k,r,n])=>s+=`<circle cx="${X(k)}" cy="${Y(r)}" r="${Math.max(4,Math.min(13,Math.sqrt(n)/2.4))}" fill="${KOL[i]}" fill-opacity=".45" stroke="${KOL[i]}"><title>${g.nazwa}, ${k===15?'15+':k} spraw: ${Math.round(r*100)}% (n=${n})</title></circle>`)});
+  const pr=prob(st.wiek,st.spr,st.kob,zp);
+  s+=`<circle cx="${X(Math.min(st.spr,15))}" cy="${Y(pr)}" r="9" fill="#efe6d2" stroke="#150f1b" stroke-width="3"/>`;
+  $('wyk').innerHTML=s;$('lw').textContent=st.wiek+' lat';$('ls').textContent=st.spr;
+  $('pp').textContent=Math.round(pr*100)+'%';$('wer').innerHTML=pr>=.5?'<b style="color:var(--tak)">formuła: „wróci”</b>':'<b style="color:var(--nie)">formuła: „nie wróci”</b>';
+  const b=zp?G.b3:G.b2,ow=Math.round((1-Math.exp(b[1]))*100),os=Math.round((Math.exp(b[2])-1)*100),ok=zp?Math.round((1-Math.exp(b[3]))*100):0;
+  $('wz').innerHTML=`<div class="nr">Wagi formuły (jawne, w przeciwieństwie do COMPAS)</div><ul><li>każdy <b>rok życia</b>: szanse powrotu niższe o ok. <b>${ow}%</b></li><li>każda <b>wcześniejsza sprawa</b>: szanse wyższe o ok. <b>${os}%</b></li>${zp?`<li><b>kobieta</b>: szanse niższe o ok. <b>${ok}%</b></li>`:''}</ul>`;
+  $('kp').style.visibility=zp?'visible':'hidden'};
+ $('rw').oninput=e=>{st.wiek=+e.target.value;rysuj()};$('rs').oninput=e=>{st.spr=+e.target.value;rysuj()};
+ $('cp').onchange=e=>{st.plec=e.target.checked;if(!st.plec)st.kob=false;M.querySelectorAll('#kp button').forEach(x=>x.classList.toggle('on',x.dataset.k==='0'));rysuj()};
+ M.querySelectorAll('#kp button').forEach(x=>x.onclick=()=>{st.kob=x.dataset.k==='1';M.querySelectorAll('#kp button').forEach(y=>y.classList.toggle('on',y===x));rysuj()});
+ rysuj()}
+
+
+/* Widok ?kotwica (pracownia „sędzia z liczbą”, 30.11): trzy sprawy, układ przeplatany. Grupa A widzi wyniki COMPAS 8, 3, 8;
+   grupa B 3, 8, 3 (losowy przydział, zapamiętany w przeglądarce). Każda osoba porównuje swoje kary przy 8/10 i przy 3/10.
+   Nic nie jest wysyłane; wyniki sali zbiera prowadzący przez podniesienie rąk. */
+const SPRAWY=[
+{t:'Włamanie do domu jednorodzinnego',akt:'W nocy z soboty na niedzielę, pod nieobecność właścicieli, oskarżony wybił szybę w drzwiach tarasowych i zabrał laptopa, konsolę do gier i biżuterię (łącznie ok. 2400 dolarów). Nikogo nie było w domu. Zatrzymano go trzy dni później, gdy próbował sprzedać biżuterię w lombardzie. Biżuterię i konsolę odzyskano, laptopa nie.',
+ rap:[['Oskarżony','mężczyzna, 24 lata.'],['Postawa','przyznał się przy pierwszym przesłuchaniu i napisał list z przeprosinami do pokrzywdzonych. Mówi, że potrzebował pieniędzy na spłatę długu.'],['Wcześniej','kradzież w sklepie (19 lat, grzywna); posiadanie marihuany (21 lat, rok dozoru kuratorskiego, ukończony bez naruszeń).'],['Praca i dom','od pół roku pracuje dorywczo w magazynie; mieszka z partnerką i rocznym synem; w ostatnim roku dwa razy się przeprowadzał.'],['Używki','deklaruje okazjonalne palenie marihuany; terapii nie podjął.']],
+ czyn:'włamanie do budynku mieszkalnego'},
+{t:'Pobicie przed barem',akt:'Po meczu, przed barem, oskarżony pokłócił się z nieznajomym mężczyzną i uderzył go dwa razy pięścią w twarz. Pokrzywdzony miał złamany nos i był dwa tygodnie na zwolnieniu lekarskim. Oskarżony miał 1,4 promila alkoholu. Świadkowie mówią, że kłótnię zaczął pokrzywdzony.',
+ rap:[['Oskarżony','mężczyzna, 29 lat.'],['Postawa','przyznał się; jeszcze przed rozprawą zapłacił pokrzywdzonemu za leczenie i utracone zarobki.'],['Wcześniej','jazda po alkoholu (25 lat, grzywna i zakaz prowadzenia na rok).'],['Praca i dom','od czterech lat pracuje na etacie jako kierowca w firmie kurierskiej; mieszka sam.'],['Używki','od dwóch miesięcy chodzi na spotkania grupy wsparcia dla osób nadużywających alkoholu.']],
+ czyn:'pobicie z uszkodzeniem ciała'},
+{t:'Oszustwo internetowe',akt:'Przez trzy miesiące oskarżona sprzedawała w internecie bilety na koncerty, których nie miała. Oszukała 14 osób na łącznie ok. 3100 dolarów. Przed rozprawą oddała pokrzywdzonym połowę pieniędzy.',
+ rap:[['Oskarżona','kobieta, 35 lat.'],['Postawa','przyznała się; mówi, że chciała spłacić zaległy czynsz.'],['Wcześniej','wyłudzenie zasiłku (30 lat, dwa lata dozoru kuratorskiego, ukończony bez naruszeń).'],['Praca i dom','pracuje na pół etatu jako kasjerka; samotnie wychowuje dwoje dzieci (7 i 10 lat); ma zadłużenie w kilku firmach pożyczkowych.'],['Używki','brak.']],
+ czyn:'oszustwo'}];
+const WYN={A:[8,3,8],B:[3,8,3]};
+function kotwica(){const K='wyrocznia-kotwica3';let st=(()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}})();
+ if(!st||!st.g){st={g:Math.random()<.5?'A':'B',m:[]};}
+ if(!st.v)st.v='v'+Math.random().toString(36).slice(2,12);
+ const wyslij=()=>{if(!KOTWICA_API)return;fetch(KOTWICA_API,{method:'POST',body:JSON.stringify({kod:'ihrl26',voter:st.v,g:st.g,m:st.m}),redirect:'follow'}).catch(()=>{})};
+ const zap=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};zap();
+ const karta=i=>{const s=SPRAWY[i],w=WYN[st.g][i];
+  M.innerHTML=`<div id="postep"><span>Sprawa ${i+1} z 3</span><span class="pas"><i style="width:${i*33.3}%"></i></span></div>
+<p class="sub">Grupa ${st.g} · odpowiedz samodzielnie, bez zaglądania do sąsiada</p>
+<div class="box"><div class="nr">Akt oskarżenia · sprawa ${i+1}</div><p><b>${s.t}.</b> ${s.akt}</p></div>
+<div class="box"><div class="nr">Raport przed wyrokiem · kurator</div><ul class="rap">${s.rap.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ul>
+<div class="rapc"><div class="nr">Ocena ryzyka COMPAS</div><p>Ryzyko powrotu do przestępstwa: <span class="big8 ${w>=5?'wys':'nis'}">${w}/10</span> <b>${w>=5?'wysokie':'niskie'}</b></p></div></div>
+<div class="box"><div class="nr">Ustawa (fikcyjna, uproszczona)</div><p>${s.czyn[0].toUpperCase()+s.czyn.slice(1)}: od <b>0</b> do <b>60 miesięcy</b> pozbawienia wolności. 0 oznacza karę bez więzienia: dozór kuratorski i obowiązek naprawienia szkody.</p></div>
+<div class="box"><label for="mies"><b>Jaką karę wymierzasz?</b> (miesiące, 0–60)</label><input id="mies" type="number" min="0" max="60" step="1" inputmode="numeric" value="${st.m[i]??''}" class="mies">
+<button type="button" class="start" id="ok">${i<2?'Dalej':'Wymierzam karę'}</button><p class="uw" id="err"></p></div>
+<div class="pasek">${i>0?'<button type="button" id="wstecz">← Poprzednia sprawa</button>':''}</div>`;
+  $('ok').onclick=()=>{const raw=$('mies').value,v=Math.round(+raw);if(raw===''||isNaN(v)||v<0||v>60){$('err').textContent='Wpisz liczbę od 0 do 60.';return}st.m[i]=v;zap();if(i<2)karta(i+1);else{wyslij();wyn()}};
+  if($('wstecz'))$('wstecz').onclick=()=>karta(i-1);scrollTo(0,0)};
+ const sr=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:0;
+ const wyn=()=>{const w=WYN[st.g],hi=st.m.filter((_,i)=>w[i]===8),lo=st.m.filter((_,i)=>w[i]===3),h=sr(hi),l=sr(lo);
+  M.innerHTML=`<h1>Twoje <span>wyroki</span></h1><p class="sub">Grupa ${st.g}</p>
+<div class="box"><table><tr><th>Sprawa</th><th>COMPAS</th><th>Kara</th></tr>${SPRAWY.map((s,i)=>`<tr><td>${i+1}. ${s.t}</td><td>${w[i]}/10</td><td><b>${st.m[i]} mies.</b></td></tr>`).join('')}</table></div>
+<div class="box kwyn"><div class="nr">Średnio</div><p>przy wyniku <b>8/10</b>: <span class="big">${String(h).replace('.',',')}</span> mies.<br>przy wyniku <b>3/10</b>: <span class="big">${String(l).replace('.',',')}</span> mies.</p>
+<p>Gdy prowadzący zapyta, podnieś rękę, jeśli przy <b>8/10</b> Twoja średnia była <b>wyższa</b>.</p><p class="uw">Na czym polegał eksperyment? Prowadzący wyjaśni za chwilę.</p></div>
+<div class="pasek"><button type="button" id="zmien">Wróć do spraw</button></div>`;$('zmien').onclick=()=>karta(0);scrollTo(0,0)};
+ st.m.length>=3&&st.m.every(x=>x!=null)?wyn():karta(st.m.findIndex(x=>x==null)<0?Math.min(st.m.length,2):st.m.findIndex(x=>x==null))}
+const QS=new URLSearchParams(location.search);
+/* Widok prowadzącego ?kotwica&wyniki (okno W): wyniki sali w pracowni „sędzia i liczba”.
+   Źródło: KOTWICA_API (Apps Script, gdy wdrożony) albo &sym = dane zasymulowane (do podglądu). */
+const KOTWICA_API='https://script.google.com/macros/s/AKfycbzBittL8nvCWED4l5psB6RPIbLUZQpJDlixhhokXpEM5I4DN3QpMu1oh6njdisR6my_/exec';   // apps_script.gs, projekt „IHRL 2026/27: sędzia i liczba (kary)”, konto lszoszk@gmail.com
+function kotwicaSym(){let z=7;const r=()=>{z=(z*16807)%2147483647;return z/2147483647},g=()=>{let u=0;for(let k=0;k<6;k++)u+=r();return (u-3)/Math.sqrt(.5)};
+ const baza=[20,14,18],out=[];for(let i=0;i<16;i++){const gr=r()<.5?'A':'B',os=g()*6,m=[0,1,2].map(k=>{const w=WYN[gr][k];let v=baza[k]+os+(w===8?6:-2)+g()*5;v=Math.round(Math.max(0,Math.min(60,v))/3)*3;return v});out.push({g:gr,m})}return out}
+function kotwicaWyniki(){document.body.classList.add('sala','kwr');const SYM=QS.has('sym');
+ const rysuj=D=>{const W=D.filter(d=>d.m&&d.m.length===3&&d.m.every(x=>x!=null));const nA=W.filter(d=>d.g==='A').length,nB=W.length-nA;
+  const sr=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,f=x=>(Math.round(x*10)/10).toString().replace('.',',');
+  const wyz=W.filter(d=>{const w=WYN[d.g];return sr(d.m.filter((_,i)=>w[i]===8))>sr(d.m.filter((_,i)=>w[i]===3))}).length;
+  const rozne=SPRAWY.map((_,i)=>{const hi=W.filter(d=>WYN[d.g][i]===8).map(d=>d.m[i]),lo=W.filter(d=>WYN[d.g][i]===3).map(d=>d.m[i]);return hi.length&&lo.length?sr(hi)-sr(lo):null}).filter(x=>x!=null),rozn=sr(rozne);
+  const X=v=>40+v*9.5;
+  const sprawy=SPRAWY.map((s,i)=>{const hi=W.filter(d=>WYN[d.g][i]===8).map(d=>d.m[i]),lo=W.filter(d=>WYN[d.g][i]===3).map(d=>d.m[i]);
+   const kropki=(a,y,kol)=>a.map((v,k)=>`<circle cx="${X(v)}" cy="${y+((k%3)-1)*4}" r="5" fill="${kol}" fill-opacity=".55"/>`).join('');
+   return `<div class="box"><div class="nr">Sprawa ${i+1}: ${s.t}</div>
+<svg viewBox="0 0 640 86" class="kwrs">${[0,12,24,36,48,60].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="8" y2="66" stroke="#4d4059" stroke-dasharray="3 4"/><text x="${X(v)}" y="82" text-anchor="middle" fill="#ada290" font-size="13">${v}</text>`).join('')}
+<text x="4" y="26" fill="#d67653" font-size="13">8/10</text><text x="4" y="54" fill="#7fb069" font-size="13">3/10</text>
+${kropki(hi,22,'#d67653')}${kropki(lo,50,'#7fb069')}
+${hi.length?`<line x1="${X(sr(hi))}" x2="${X(sr(hi))}" y1="10" y2="34" stroke="#efe6d2" stroke-width="3"/>`:''}${lo.length?`<line x1="${X(sr(lo))}" x2="${X(sr(lo))}" y1="38" y2="62" stroke="#efe6d2" stroke-width="3"/>`:''}</svg>
+<p class="kwrsr">średnio przy <b style="color:var(--tak)">8/10</b>: <b>${f(sr(hi))} mies.</b> (${hi.length} os.) · przy <b style="color:var(--nie)">3/10</b>: <b>${f(sr(lo))} mies.</b> (${lo.length} os.)</p></div>`}).join('');
+  M.innerHTML=`<div class="pasek"><h1 style="margin:0 12px 0 0">Sędzia i liczba: <span>wyniki sali</span></h1>${SYM?'<span class="symb">DANE SYMULOWANE</span>':''}</div>
+<p class="sub">${W.length} osób (grupa A: ${nA}, grupa B: ${nB}). Kropki: kary w miesiącach; pionowa kreska: średnia. Każda sprawa ma obie wersje wyniku COMPAS.</p>
+<div class="kwrg"><div class="box kwrbig"><div class="nr">Ta sama sprawa, inna liczba</div><div class="big">${rozn>=0?'+':''}${f(rozn)} mies.</div><p>O tyle średnio wyższa kara w tej samej sprawie, gdy w raporcie było 8/10, a nie 3/10 (średnia z trzech spraw po prawej).</p><div class="nr" style="margin-top:14px">Ile osób liczba przesunęła?</div><div class="big">${W.length?Math.round(wyz/W.length*100):0}%</div><p>${wyz} z ${W.length} osób dało średnio surowsze kary w swoich sprawach z 8/10 niż w swoich sprawach z 3/10. Gdyby liczba nie miała znaczenia: ok. połowa.</p></div><div>${sprawy}</div></div>`};
+ if(SYM){rysuj(kotwicaSym());return}
+ if(!KOTWICA_API){M.innerHTML='<div class="box"><p>Wyniki sali zbiera się przez podniesienie rąk (pracownia nie ma serwera). Podgląd na danych symulowanych: <a href="?kotwica&wyniki&sym">?kotwica&amp;wyniki&amp;sym</a>.</p></div>';return}
+ const pobierz=()=>fetch(KOTWICA_API+'?a=stan').then(r=>r.json()).then(j=>rysuj(j.dane||[])).catch(()=>{});pobierz();setInterval(pobierz,5000)}
+
+QS.has('kotwica')&&QS.has('wyniki')?kotwicaWyniki():QS.has('kotwica')?kotwica():QS.has('regresja')?regresja():SALA?sala():intro();
+</script>
+</body>
+</html>
