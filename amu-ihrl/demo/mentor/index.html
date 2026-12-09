@@ -110,7 +110,7 @@ header.bar h1 .ai,.msg .kto .ai{font-size:12px;letter-spacing:1px;padding:1px 6p
  <div class="dd dd-model"><button id="modelBtn" class="chip" aria-haspopup="true" aria-expanded="false" data-stat="model-menu">GPT-6.1 Sol ▾</button>
   <div class="menu" id="modelMenu" hidden>
    <button data-model="sol" class="on" data-stat="model-sol"><b>GPT-6.1 Sol</b><small>OpenAI · domyślny</small></button>
-   <button data-model="sonnet" data-stat="model-sonnet"><b>Claude Sonnet 5.5</b><small>Anthropic · do porównania</small></button>
+   <button data-model="luna" data-stat="model-luna"><b>GPT-6 Luna</b><small>OpenAI · zapasowy, szybszy</small></button>
    <button data-model="gemini" data-stat="model-gemini"><b>Gemini</b><small>dla chętnych · Twój bezpłatny klucz Google</small></button>
    <div id="gZarzad" class="mstopka" hidden><button class="lnk" id="gkeyZmien" data-stat="gemini-zmien-model">Zmień model Gemini</button><button class="lnk" id="gkeyUsun" data-stat="gemini-klucz-usun">Usuń klucz</button></div>
   </div></div>
@@ -140,9 +140,9 @@ header.bar h1 .ai,.msg .kto .ai{font-size:12px;letter-spacing:1px;padding:1px 6p
 
 <section class="panel" id="p-o" aria-label="O Mentorze"><button class="x" data-zamknij>✕ <small>Esc</small></button>
 <h2>O Mentorze</h2>
-<p><b>Mentor to AI, nie człowiek.</b> Odpowiedzi generuje model językowy (GPT-6.1 Sol albo Claude Sonnet 5.5) i mogą zawierać błędy, także pewnie brzmiące. <b>To prototyp.</b> Mentor zna tylko materiały kursu: slajdy z lokacji, które są już otwarte na mapie, teksty dem i omówienie wyroku T-323. Zajęć za kłódką nie zna. Może się mylić: sprawdzaj odpowiedzi na slajdach, do których odsyła.</p>
+<p><b>Mentor to AI, nie człowiek.</b> Odpowiedzi generuje model językowy (GPT-6.1 Sol albo GPT-6 Luna) i mogą zawierać błędy, także pewnie brzmiące. <b>To prototyp.</b> Mentor zna tylko materiały kursu: slajdy z lokacji, które są już otwarte na mapie, teksty dem i omówienie wyroku T-323. Zajęć za kłódką nie zna. Może się mylić: sprawdzaj odpowiedzi na slajdach, do których odsyła.</p>
 <p><b>Dwa tryby.</b> W „Sparingu” Mentor przepytuje: zadaje jedno pytanie, a po błędzie podpowiada, zamiast od razu dawać odpowiedź. Gdy napiszesz „poddaję się”, dostaniesz odpowiedź od razu. W trybie „Gdzie to było?” odpowiada krótko i wskazuje slajd oraz źródło. Linki do źródeł pochodzą wyłącznie ze slajdów.</p><p><b>Dlaczego tak.</b> Sparing opiera się na badaniach: przypominanie z pamięci utrwala wiedzę lepiej niż ponowne czytanie, a tutor, który podpowiada zamiast dawać gotowe odpowiedzi, nie osłabia wyników na egzaminie bez AI (zwykły czat osłabiał). Szczegóły i źródła są w panelu „Co dostaje model?”.</p>
-<p><b>Dwa modele, ten sam materiał.</b> GPT-6.1 Sol (OpenAI) i Claude Sonnet 5.5 (Anthropic) dostają tę samą instrukcję i te same materiały. Przycisk „Zapytaj drugiego” pokazuje odpowiedź drugiego modelu obok. Napisz, który był lepszy i dlaczego: to pomoże wybrać model na resztę semestru.</p>
+<p><b>Dwa modele, ten sam materiał.</b> GPT-6.1 Sol (domyślny) i GPT-6 Luna (zapasowy, szybszy i tańszy) dostają tę samą instrukcję i te same materiały. Przycisk „Zapytaj drugiego” pokazuje odpowiedź drugiego modelu obok. Napisz, który był lepszy i dlaczego.</p>
 <p><b>Gemini na Twoim kluczu (dla chętnych).</b> Możesz wpisać własny bezpłatny klucz z Google AI Studio. Wtedy Twoja przeglądarka pyta Google bezpośrednio, a serwer kursu nie widzi ani klucza, ani rozmowy (dostarcza tylko materiały kursu). Klucz zostaje w przeglądarce: do zamknięcia karty albo, jeśli zaznaczysz, na stałe na tym urządzeniu. Obowiązują <a href="https://ai.google.dev/gemini/terms" target="_blank" rel="noopener">warunki Gemini API</a>. Jak zdobyć klucz: <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noopener">instrukcja Google</a>.</p>
 <p><b>Twoje dane.</b> Pytania idą przez serwer kursu do OpenRouter i dalej tylko do dostawców, którzy nie zbierają danych z zapytań. Serwer kursu nie zapisuje treści rozmów ani Twojego adresu IP, tylko liczby: model, tryb, tokeny, koszt. Opinia zapisuje się, gdy ją wyślesz; rozmowa trafia do opinii tylko wtedy, gdy zaznaczysz zgodę. Nie wpisuj danych osobowych.</p>
 <p><b>Czego Mentor nie robi.</b> Nie pisze prac zaliczeniowych, nie zna pytań z quizu i nikogo nie ocenia. Rozmowy z Mentorem nie mają wpływu na ocenę.</p>
@@ -166,13 +166,13 @@ const API=new URLSearchParams(location.search).get('api')||(LOKAL?'http://127.0.
 const MAPA=LOKAL?'../../../mapa_studenci.html':'https://lszoszk.github.io/teaching-materials/amu-ihrl/';
 const DEMO='https://lszoszk.github.io/teaching-materials/amu-ihrl/demo/';
 const DEMA={'Następne słowo':'nastepne-slowo','RAG na wyrokach ETPCz':'rag','Embeddingi':'embeddingi','Pies czy muffin':'muffin','Tablica z testu RAG':'tablica','Skarga do ETPCz':'skarga'};
-const NAZWA={sol:'GPT-6.1 Sol',sonnet:'Claude Sonnet 5.5',gemini:'Gemini (Twój klucz)'}, INNY={sol:'sonnet',sonnet:'sol',gemini:'sol'};
+const NAZWA={sol:'GPT-6.1 Sol',luna:'GPT-6 Luna',gemini:'Gemini (Twój klucz)'}, INNY={sol:'luna',luna:'sol',gemini:'sol'};
 // Gemini na kluczu studenta: klucz tylko w tej przeglądarce, zapytania idą prosto do Google, serwer kursu ich nie widzi
 const GAPI='https://generativelanguage.googleapis.com/v1beta';
 const GKEY={get:()=>{try{return sessionStorage.getItem('mentor-gkey')||localStorage.getItem('mentor-gkey')||''}catch(e){return ''}},
  set:(v,trwale)=>{try{sessionStorage.removeItem('mentor-gkey');localStorage.removeItem('mentor-gkey');if(v)(trwale?localStorage:sessionStorage).setItem('mentor-gkey',v)}catch(e){}}};
 let GMODEL=(()=>{try{return localStorage.getItem('mentor-gmodel')||''}catch(e){return ''}})(), KTX=null;
-function gBlad(s,j){const m=(j&&j.error&&j.error.message)||'';if(/API key/i.test(m)||s===401)return 'Klucz Google nie działa. Sprawdź, czy skopiowano go w całości.';if(s===429)return 'Bezpłatny limit klucza się wyczerpał. Spróbuj za minutę albo jutro, albo przełącz model na Sol lub Sonneta.';if(/location|region|country/i.test(m))return 'Google nie udostępnia tego modelu w Twoim regionie.';return 'Google zwrócił błąd '+s+(m?': '+m.slice(0,160):'')}
+function gBlad(s,j){const m=(j&&j.error&&j.error.message)||'';if(/API key/i.test(m)||s===401)return 'Klucz Google nie działa. Sprawdź, czy skopiowano go w całości.';if(s===429)return 'Bezpłatny limit klucza się wyczerpał. Spróbuj za minutę albo jutro, albo przełącz model na Sol lub Lunę.';if(/location|region|country/i.test(m))return 'Google nie udostępnia tego modelu w Twoim regionie.';return 'Google zwrócił błąd '+s+(m?': '+m.slice(0,160):'')}
 async function gModele(k){const r=await fetch(GAPI+'/models?pageSize=200',{headers:{'x-goog-api-key':k}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(gBlad(r.status,j));
  return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini/.test(m.name)&&!/(image|tts|audio|live|embed|robotics|computer)/.test(m.name)).map(m=>({id:m.name.replace('models/',''),nazwa:m.displayName||m.name}))}
 function gDomyslny(l){const v=x=>parseFloat((x.id.match(/(\d+(?:\.\d+)?)/)||[0,0])[1])||0;const f=l.filter(x=>/flash/.test(x.id)&&!/lite|preview|exp/.test(x.id)).sort((a,b)=>v(b)-v(a));return (f[0]||l.find(x=>/flash/.test(x.id))||l[0]||{}).id||''}
