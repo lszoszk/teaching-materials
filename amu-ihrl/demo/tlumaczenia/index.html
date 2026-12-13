@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<title>Bonus · Human or machine? Polish translations of ECtHR judgments</title>
+<style>
+  :root { --ink:#1d1a16; --muted:#6b645a; --line:#d9d1c3; --bg:#f6f2ea; --card:#fffdf8; --acc:#8a2b1f; --ok:#2f6b3a; --bad:#9b2c1e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+  .ui { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); padding: 12px 14px; position: sticky; top: 0; z-index: 2; }
+  .bar input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); width: 170px; }
+  .bar .count { margin-left: auto; color: var(--muted); }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--ink); background: var(--card); color: var(--ink); padding: 6px 12px; }
+  button.primary { background: var(--acc); color: #fff; border-color: var(--acc); }
+  button:disabled { opacity: .45; cursor: default; }
+  .item { background: var(--card); border: 1px solid var(--line); margin: 22px 0; padding: 18px 20px; }
+  .item h2 { font-size: 19px; margin: 0 0 4px; }
+  .item h2 a { color: var(--ink); }
+  .meta { color: var(--muted); margin-bottom: 12px; }
+  .en { border-left: 4px solid var(--line); padding: 4px 0 4px 14px; margin: 0 0 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .pair { grid-template-columns: 1fr; } }
+  .tr { border: 1px solid var(--line); padding: 10px 14px; background: #fff; }
+  .tr .lab { font-weight: 700; letter-spacing: 1px; }
+  .tr.off { outline: 3px solid var(--ok); }
+  .tr.mt { outline: 3px solid var(--bad); }
+  .tag { display: inline-block; margin-left: 8px; padding: 1px 8px; color: #fff; font-size: 13px; }
+  .tag.off { background: var(--ok); } .tag.mt { background: var(--bad); }
+  .qs { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; margin-top: 14px; }
+  .qs .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qs .opts button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .qs input[type=text] { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line); }
+  .note { margin-top: 12px; padding: 8px 12px; background: #f1ebdd; }
+  .verdict { margin-top: 10px; font-weight: 600; }
+  #summary { background: var(--card); border: 2px solid var(--ink); padding: 16px 20px; margin: 22px 0; }
+  #summary[hidden] { display: none; }
+  .fine { color: var(--muted); font-size: 13px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Human or machine?</h1>
+  <p class="lead">Twelve paragraphs from judgments of the European Court of Human Rights, each with two Polish translations. One is the translation published in HUDOC; the other was written by a language model. You do not know which is which. For each paragraph answer two questions. Rate at least six; then reveal.</p>
+
+  <div class="bar ui">
+    <label>Your pair or seat <input id="group" type="text" placeholder="e.g. Pair 3"></label>
+    <button id="reveal" class="primary" disabled>Reveal</button>
+    <button id="copy" hidden>Copy my results for the Board</button>
+    <span class="count" id="count">0 of 12 rated</span>
+  </div>
+
+  <div id="summary" class="ui" hidden></div>
+  <div id="items"></div>
+
+  <p class="fine ui">Official translations: as published in HUDOC (translator named under each paragraph where HUDOC gives one), quoted for a class exercise. Machine translations: Gemini in Antigravity, 2 December 2026, given a glossary and official translations of other judgments as examples. Both texts are real; nothing here is simulated. Not for citation; use the versions in HUDOC.</p>
+</main>
+<script>
+const DATA = [{"n": 1, "case": "Baranowski v. Poland", "year": 2000, "para": "44", "url": "https://hudoc.echr.coe.int/?i=001-58525", "translator": "", "en": "44. The applicant further argued that at the material time there had been no legal provision stating that the fact of lodging a bill of indictment had the effect of prolonging – indefinitely – detention ordered at the investigation stage. In his opinion, nothing had absolved the authorities from their duty to make an appropriate ruling on whether his detention should continue beyond the period fixed in the Łódź Regional Court's decision prolonging his detention until 31 January 1994.", "off": "44. Skarżący dalej argumentował, że w okresie objętym zarzutami skargi nie obowiązywał żaden przepis prawa stanowiący, że fakt wniesienia aktu oskarżenia do sądu skutkuje nieograniczonym przedłużeniem tymczasowego aresztowania zastosowanego w postępowaniu przygotowawczym. Toteż, jego zdaniem, nic nie zwalniało organów uprawnionych z obowiązku dokonania odpowiedniej oceny, czy jego tymczasowe aresztowanie winno być kontynuowane po upływie terminu oznaczonego w postanowieniu Sądu Wojewódzkiego w Łodzi o przedłużeniu stosowania tymczasowego aresztowania do dnia 31 stycznia 1994 r.", "mt": "44. Skarżący podniósł ponadto, że w rozpatrywanym czasie nie istniał żaden przepis prawa stanowiący, iż sam fakt wniesienia aktu oskarżenia wywołuje skutek w postaci przedłużenia – na czas nieokreślony – tymczasowego aresztowania zastosowanego na etapie postępowania przygotowawczego. W jego ocenie nic nie zwalniało władz z obowiązku wydania stosownego orzeczenia w przedmiocie tego, czy jego tymczasowe aresztowanie powinno być kontynuowane po upływie okresu wyznaczonego w postanowieniu Sądu Okręgowego w Łodzi przedłużającym jego tymczasowe aresztowanie do dnia 31 stycznia 1994 r.", "note": "The machine wrote “Sąd Okręgowy w Łodzi”. In 1994 that court was the Sąd Wojewódzki (renamed in 1999). The official translation is right; the machine modernised the name."}, {"n": 2, "case": "Witold Litwa v. Poland", "year": 2000, "para": "50", "url": "https://hudoc.echr.coe.int/?i=001-58537", "translator": "", "en": "50. The Court observes that the Government have not invoked any other ground than sub-paragraph (e) to justify the applicant's detention. It is therefore common ground that the deprivation of liberty in issue was not covered by sub-paragraphs (a), (b), (c), (d) or (f) of Article 5. The Court sees no reason to hold otherwise. It must accordingly ascertain whether or not the applicant's confinement was justified under sub-paragraph (e), that is, whether it can be regarded as a form of “lawful detention of ... alcoholics” within the meaning of that provision.", "off": "50. Trybunał zauważa, że Rząd nie powołał innej podstawy, oprócz tej wynikającej z pkt (e), aby usprawiedliwić pozbawienie wolności skarżącego. Jest zatem wspólnym stanowiskiem, że obecne pozbawienie wolności nie mieściło się w ramach pkt. (a), (b), (c), (d) i (f) art. 5. Trybunał nie widzi powodu by uznać inaczej. Trybunał musi zatem ustalić, czy pozbawienie wolności było usprawiedliwione w oparciu o pkt (e), to znaczy, czy można uznać to za formę „zgodnego z prawem pozbawienia wolności ...alkoholików”, w rozumieniu tego przepisu.", "mt": "50. Trybunał zauważa, że Rząd nie powołał się na żadną inną podstawę poza lit. e dla uzasadnienia pozbawienia wolności skarżącego. Bezsporne jest zatem, że przedmiotowe pozbawienie wolności nie było objęte zakresem art. 5 lit. a, b, c, d lub f. Trybunał nie widzi powodu, aby orzec inaczej. Musi zatem ustalić, czy umieszczenie skarżącego w izbie wytrzeźwień było uzasadnione na podstawie lit. e, to jest czy można je uznać za formę „zgodnego z prawem pozbawienia wolności ... alkoholików” w rozumieniu tego przepisu.", "note": "The official translation renders “common ground” word for word (“Jest zatem wspólnym stanowiskiem”). The machine wrote “Bezsporne jest zatem”."}, {"n": 3, "case": "Sobański v. Poland", "year": 2003, "para": "61", "url": "https://hudoc.echr.coe.int/?i=001-60889", "translator": "Ministerstwo Sprawiedliwości", "en": "61. Regarding the conduct of the authorities, the Court notes, firstly, that from 23 June 1994 until 28 April 1995 there was no progress in the proceedings. Likewise, there was no progress in the case throughout the next calendar year. Later on, from March to November 1997, the court waited for the expert opinion to be prepared. After the first-instance judgment had been given on 14 August 1998, there was a three month delay in serving the written grounds of that judgment on the applicant.", "off": "61. Oceniając postępowania władz, Trybunał zauważa po pierwsze, że od 23 czerwca 1994 r. do 28 kwietnia 1995 r. nie było postępu w postępowaniu. Podobnie brak było postępu w sprawie w ciągu następnego roku kalendarzowego. Następnie, od marca do listopada 1997 r. sąd oczekiwał na przygotowanie opinii biegłego. Po wydaniu dnia 14 sierpnia 1998 r. wyroku sądu pierwszej instancji, nastąpiło trzymiesięczne opóźnienie w doręczeniu uzasadnienia wyroku skarżącemu.", "mt": "61. W odniesieniu do postępowania władz Trybunał zauważa po pierwsze, że od 23 czerwca 1994 roku do 28 kwietnia 1995 roku w postępowaniu nie odnotowano żadnego postępu. Podobnie nie było żadnego postępu w sprawie przez cały następny rok kalendarzowy. Później, od marca do listopada 1997 roku, sąd oczekiwał na sporządzenie opinii biegłego. Po wydaniu wyroku sądu pierwszej instancji 14 sierpnia 1998 roku nastąpiło trzymiesięczne opóźnienie w doręczeniu skarżącemu pisemnego uzasadnienia tego wyroku.", "note": ""}, {"n": 4, "case": "Dybo v. Poland", "year": 2003, "para": "18", "url": "https://hudoc.echr.coe.int/?i=001-61359", "translator": "Ministerstwo Sprawiedliwości", "en": "18. The Government submitted that the applicant's litigation was of vexatious nature and that his application to the Court constituted an abuse of a right of individual application under Article 35 § 3 of the Convention. Moreover, the Government argued that the applicant did not intend to pursue his application because he did not provide detailed information as to the facts of his case after October 1999.", "off": "18. Rząd twierdził, że spór w jaki wdał się skarżący miał charakter pieniaczy i że jego skarga do Trybunału stanowi nadużycie prawa do skargi na podstawie artykułu 35 § 3 Konwencji. Ponadto, Rząd twierdził, że skarżący nie zamierzał podtrzymywać swojej skargi, ponieważ nie przedstawił dokładnych informacji na temat faktów sprawy po październiku 1999 r.", "mt": "18. Rząd podniósł, że postępowanie sądowe prowadzone przez skarżącego miało charakter pieniacki, a jego skarga do Trybunału stanowiła nadużycie prawa do skargi indywidualnej w rozumieniu art. 35 ust. 3 Konwencji. Ponadto Rząd argumentował, że skarżący nie zamierza podtrzymywać swojej skargi, ponieważ nie przedstawił szczegółowych informacji dotyczących okoliczności faktycznych swojej sprawy po październiku 1999 r.", "note": ""}, {"n": 5, "case": "Laskowska v. Poland", "year": 2007, "para": "56", "url": "https://hudoc.echr.coe.int/?i=001-79765", "translator": "Ministerstwo Sprawiedliwości", "en": "56. It firstly notes that Polish law requires that a party to civil proceedings be represented by a lawyer in the preparation of his or her cassation appeal against a judgment given by a second-instance court, and that an appeal drawn up by the party, without legal representation, will be rejected by the court (see paragraph 31 above).", "off": "56. Trybunał najpierw zauważa, że polskie prawo wymaga, by strona przy sporządzaniu kasacji do wyroku wydanego przez sąd drugiej instancji w postępowaniu cywilnym, była reprezentowana przez adwokata lub radcę prawnego oraz że kasacja sporządzona przez stronę niedziałającą przez pełnomocnika zostanie odrzucona przez sąd (zob. § 31 powyżej).", "mt": "56. Trybunał zauważa przede wszystkim, że prawo polskie wymaga, aby strona postępowania cywilnego była reprezentowana przez profesjonalnego pełnomocnika przy sporządzaniu kasacji od wyroku wydanego przez sąd drugiej instancji, a kasacja sporządzona osobiście przez stronę, bez zastępstwa prawnego, zostanie przez sąd odrzucona (zob. paragraf 31 powyżej).", "note": "The official translation spells out Polish law (“adwokata lub radcę prawnego”). The machine wrote “profesjonalnego pełnomocnika”."}, {"n": 6, "case": "Vilho Eskelinen and Others v. Finland [GC]", "year": 2007, "para": "40", "url": "https://hudoc.echr.coe.int/?i=001-80249", "translator": "Naczelny Sąd Administracyjny", "en": "40. Firstly, the Court will examine whether there existed a “right” in the present case. According to the principles enunciated in its case-law (see, inter alia, Pudas v. Sweden, 27 October 1987, § 31, Series A no. 125-A), the dispute over a “right”, which can be said at least on arguable grounds to be recognised under domestic law, must be genuine and serious; it may relate not only to the actual existence of a right but also to its scope and the manner of its exercise; and, finally, the result of the proceedings must be directly decisive for the right in question.", "off": "40. Po pierwsze Trybunał zbada, czy w przedmiotowej sprawie istniało „prawo”. Zgodnie z zasadami wyrażonymi w orzecznictwie Trybunału (zob. m.in. Pudas przeciwko Szwecji, 27 października 1987, § 31, seria A nr 125A), spór co do „prawa”, o którym można powiedzieć przynajmniej w oparciu o dające się uzasadnić podstawy (on arguable grounds), że jest ono uznane na podstawie przepisów krajowych, musi być rzeczywisty oraz poważny; może dotyczyć on nie tylko faktycznego istnienia samego prawa, ale także jego zakresu oraz sposobu wykonywania; wreszcie rozstrzygnięcie postępowania musi bezpośrednio przesądzać o danym prawie.", "mt": "40. Po pierwsze, Trybunał zbada, czy w niniejszej sprawie istniało „prawo”. Zgodnie z zasadami sformułowanymi w jego orzecznictwie (zob. między innymi Pudas przeciwko Szwecji, 27 października 1987 r., § 31, Seria A nr 125-A), spór dotyczący „prawa”, o którym przynajmniej na uzasadnionych podstawach można powiedzieć, że jest uznawane w prawie krajowym, musi być rzeczywisty i poważny; może on dotyczyć nie tylko samego istnienia prawa, lecz także jego zakresu i sposobu wykonywania; wreszcie wynik postępowania musi być bezpośrednio rozstrzygający dla danego prawa.", "note": "The official translation keeps “(on arguable grounds)” in English, in brackets."}, {"n": 7, "case": "Jasiński v. Poland", "year": 2007, "para": "34", "url": "https://hudoc.echr.coe.int/?i=001-83828", "translator": "Ministerstwo Sprawiedliwości", "en": "34. The Court also points out that where an individual, when taken into police custody, is in good health, but is found to be injured at the time of release, it is incumbent on the State to provide a plausible explanation of how those injuries were caused, failing which a clear issue arises under Article 3 of the Convention (see Tomasi v. France, judgment of 27 August 1992, Series A no. 241-A, pp. 40-41, §§ 108-11, and Selmouni v. France [GC], no. 25803/94, § 87, ECHR 1999-V).", "off": "34. Trybunał również zauważa, iż jeżeli stan zdrowia jednostki jest dobry w momencie zatrzymania przez Policje, a następnie w dniu zwolnienia stwierdza się u tej osoby obrażenia, to na Państwie spoczywa obowiązek wiarygodnego wyjaśnienia, w jaki sposób obrażenia te powstały, przy czym niedopełnienie tego obowiązku skutkuje pojawieniem się wyraźnych wątpliwości w kontekście art. 3 Konwencji (zob. sprawa Tomasi przeciwko Francji, wyrok z dnia 27 sierpnia 1992 r., Seria A nr 241-A, str. 40-41, §§ 108-11 oraz sprawa Selmouni przeciwko Francji [WI], nr 25803/94, § 87, ETPCz 1999-V).", "mt": "34. Trybunał wskazuje również, że gdy jednostka w chwili zatrzymania przez policję znajduje się w dobrym stanie zdrowia, lecz w chwili zwolnienia stwierdza się u niej obrażenia, na państwie spoczywa obowiązek przedstawienia wiarygodnego wyjaśnienia, w jaki sposób obrażenia te powstały, a w przypadku jego braku wyłania się wyraźny problem na gruncie art. 3 Konwencji (zob. Tomasi przeciwko Francji, wyrok z dnia 27 sierpnia 1992 r., Seria A nr 241-A, s. 40–41, §§ 108–111, oraz Selmouni przeciwko Francji [GC], nr 25803/94, § 87, ECHR 1999-V).", "note": "The official translation has a typo (“przez Policje”) and turns “a clear issue arises” into “wyraźnych wątpliwości”."}, {"n": 8, "case": "Wojciech Nowak v. Poland", "year": 2010, "para": "46", "url": "https://hudoc.echr.coe.int/?i=001-99172", "translator": "Ministerstwo Sprawiedliwości", "en": "46. The obligation of the national authorities to take measures to facilitate contact by a non-custodial parent with children after divorce is not, however, absolute (see, mutatis mutandis, Hokkanen, cited above, § 58). The key consideration is whether those authorities have taken all necessary steps to facilitate contact such as can reasonably be demanded in the special circumstances of each case (see, mutatis mutandis, Hokkanen, cited above, § 58).", "off": "46. Obowiązek podjęcia przez władze państwowe działań zmierzających do ułatwienia kontaktu temu z rodziców, który po rozwodzie nie sprawuje opieki nad dzieckiem, nie jest jednak absolutny (mutatis mutandis, Hokkanen, op.cit., § 58). Zasadniczą kwestią jest, czy władze podjęły wszelkie niezbędne kroki w celu ułatwienia kontaktu, jakich można było oczekiwać w specjalnych okolicznościach każdej tego typu sprawy (mutatis mutandis, Hokkanen, op. cit., § 58).", "mt": "46. Obowiązek władz krajowych polegający na podejmowaniu środków ułatwiających po rozwodzie kontakty z dziećmi rodzicowi niesprawującemu bezpośredniej opieki nie ma jednak charakteru absolutnego (zob. mutatis mutandis, Hokkanen, powołany powyżej, § 58). Kluczową kwestią jest to, czy władze te podjęły wszelkie niezbędne kroki w celu ułatwienia kontaktów, jakich można rozsądnie wymagać w szczególnych okolicznościach danej sprawy (zob. mutatis mutandis, Hokkanen, powołany powyżej, § 58).", "note": ""}, {"n": 9, "case": "Jakubczyk v. Poland", "year": 2011, "para": "40", "url": "https://hudoc.echr.coe.int/?i=001-104702", "translator": "Ministerstwo Sprawiedliwości", "en": "40. The applicant complained that he had not been given the opportunity to cross-examine W.P., a key witness for the prosecution. The testimonies obtained before the Austrian authorities played an important role in his conviction. Nevertheless, the domestic authorities did not attempt to summon W.P. and other witnesses or to allow the applicant to put questions to them or confront them with other witnesses.", "off": "40. Skarżący zarzucił, że nie miał możliwości przesłuchania W.P., głównego świadka oskarżenia. Zeznania złożone przed władzami austriackimi odegrały istotną rolę w jego skazaniu. Niemniej jednak władze krajowe nie próbowały wezwać W.P. i pozostałych świadków lub umożliwić skarżącemu zadawania im pytań lub skonfrontowania ich z innymi świadkami.", "mt": "40. Skarżący zarzucił, że nie miał możliwości przesłuchania W.P., kluczowego świadka oskarżenia. Zeznania uzyskane przed władzami austriackimi odegrały istotną rolę w jego skazaniu. Niemniej jednak władze krajowe nie podjęły próby wezwania W.P. i innych świadków ani umożliwienia skarżącemu zadania im pytań lub przeprowadzenia ich konfrontacji z innymi świadkami.", "note": ""}, {"n": 10, "case": "Jucha and Żak v. Poland", "year": 2012, "para": "35", "url": "https://hudoc.echr.coe.int/?i=001-113919", "translator": "Ministerstwo Sprawiedliwości", "en": "35. Such interference will be in breach of Article 10 if it fails to satisfy the criteria set out in its second paragraph. The Court must therefore determine whether it was “prescribed by law”, pursued one or more of the legitimate aims listed in that paragraph and was “necessary in a democratic society” to achieve that aim or aims.", "off": "35. Taka ingerencja będzie naruszeniem art. 10 Konwencji, jeśli nie spełni kryteriów określonych w paragrafie drugim. Trybunał musi zatem ustalić, czy była ona “przewidziana prawem”, dążyła do jednego lub więcej uzasadnionych celów wymienionych w tym paragrafie i czy była “konieczna w społeczeństwie demokratycznym” dla osiągnięcia tego celu lub celów.", "mt": "35. Taka ingerencja stanowi naruszenie art. 10, jeżeli nie spełnia kryteriów określonych w jego ust. 2. Trybunał musi zatem ustalić, czy była ona „przewidziana przez ustawę”, realizowała jeden lub więcej uprawnionych celów wymienionych w tym ustępie oraz czy była „konieczna w demokratycznym społeczeństwie” do osiągnięcia tego celu lub tych celów.", "note": ""}, {"n": 11, "case": "Karwowski v. Poland", "year": 2016, "para": "23", "url": "https://hudoc.echr.coe.int/?i=001-162024", "translator": "Ministerstwo Sprawiedliwości", "en": "23. The Court reiterates that although Article 35 § 1 of the Convention requires that complaints intended to be brought subsequently before the Court should have been made to the appropriate domestic body, it does not require that recourse should be had to remedies that are inadequate or ineffective (see Egmez v. Cyprus no. 30873/96, § 64, ECHR 2000-XII).", "off": "23. Trybunał przypomina, że chociaż Artykuł 35 § 1 Konwencji wymaga, żeby skargi, które mają być wniesione następnie do Trybunału były wniesione uprzednio do właściwego organu krajowego, nie oznacza to, że należy skorzystać ze środków, które są nieadekwatne lub nieskuteczne (zobacz Egmez przeciwko Cyprowi no. 30873/96, § 64, ECHR 2000 XII).", "mt": "23. Trybunał przypomina, że chociaż art. 35 ust. 1 Konwencji wymaga, aby zarzuty, które mają zostać następnie przedstawione Trybunałowi, zostały uprzednio podniesione przed właściwym organem krajowym, nie wymaga on korzystania ze środków odwoławczych, które są nieodpowiednie lub nieskuteczne (zob. Egmez przeciwko Cyprowi, skarga nr 30873/96, § 64, ECHR 2000-XII).", "note": "The official translation leaves “no.” and “ECHR 2000 XII” as in English and writes “zobacz” and “Artykuł”. The machine wrote “skarga nr” and “zob.”."}, {"n": 12, "case": "Ziaja v. Poland", "year": 2019, "para": "41", "url": "https://hudoc.echr.coe.int/?i=001-192980", "translator": "Ministerstwo Sprawiedliwości", "en": "41. The Court reiterates that the reasonableness of the length of proceedings must be assessed in the light of the particular circumstances of the case and taking into account the criteria laid down in the Court’s case-law, in particular the complexity of the case and the conduct of the applicant and of the relevant authorities. On the latter point, account must also be taken of what is at stake for the applicant (see Kudła v. Poland [GC], no. 30210/96, § 124 ECHR 2000‑XI, for further case-law references see Rutkowski and Others, cited above, §§ 126-128).", "off": "41. Trybunał powtarza, że rozsądny charakter czasu trwania postępowania należy oceniać w świetle konkretnych okoliczności danej sprawy, uwzględniając przy tym kryteria określone w orzecznictwie Trybunału, w szczególności złożoność sprawy oraz postępowanie skarżącego i odpowiednich organów. Odnośnie drugiej kwestii należy również brać pod uwagę, co jest przedmiotem roszczeń skarżącego (zob. Kudła przeciwko Polsce [WI], skarga nr 30210/96, § 124 ETPCz 2000‑XI, dodatkowe orzecznictwo – Rutkowski i Inni przeciwko Polsce, op. cit., §§ 126–128).", "mt": "41. Trybunał przypomina, że rozsądny charakter długości postępowania należy oceniać w świetle szczególnych okoliczności sprawy oraz z uwzględnieniem kryteriów ustanowionych w orzecznictwie Trybunału, w szczególności stopnia złożoności sprawy oraz zachowania skarżącej i właściwych organów. W odniesieniu do tego ostatniego punktu należy również wziąć pod uwagę znaczenie sprawy dla skarżącej (zob. Kudła przeciwko Polsce [GC], skarga nr 30210/96, § 124, ECHR 2000-XI; dalsze odniesienia do orzecznictwa zob. Rutkowski i inni, powołany powyżej, §§ 126-128).", "note": "The machine kept “[GC]” and “ECHR” from the English; the official translation uses “[WI]” and “ETPCz”."}];
+const KEY = 'ihrl1412-tl';
+const st = JSON.parse(localStorage.getItem(KEY) || 'null') || { order: {}, ans: {}, revealed: false, group: '' };
+DATA.forEach(d => { if (!(d.n in st.order)) st.order[d.n] = Math.random() < 0.5 ? 'off-mt' : 'mt-off'; });
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+save();
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sides = d => st.order[d.n].split('-');            // ['off','mt'] = A is official
+const label = (d, k) => sides(d)[0] === k ? 'A' : 'B';
+const rated = () => DATA.filter(d => st.ans[d.n] && st.ans[d.n].better && st.ans[d.n].machine).length;
+
+function opts(n, q, choices) {
+  const cur = (st.ans[n] || {})[q];
+  return `<div class="opts">${choices.map(([v, t]) =>
+    `<button type="button" data-n="${n}" data-q="${q}" data-v="${v}" aria-pressed="${cur === v}"${st.revealed ? ' disabled' : ''}>${t}</button>`).join('')}</div>`;
+}
+
+function render() {
+  $('#items').innerHTML = DATA.map(d => {
+    const [a, b] = sides(d), txt = { off: d.off, mt: d.mt };
+    const box = (lab, k) => `<div class="tr${st.revealed ? ' ' + k : ''}"><div class="lab ui">${lab}${st.revealed
+      ? `<span class="tag ${k}">${k === 'off' ? 'official (HUDOC)' : 'machine'}</span>` : ''}</div>${esc(txt[k])}</div>`;
+    const ans = st.ans[d.n] || {};
+    let verdict = '';
+    if (st.revealed && ans.better) {
+      const pref = ans.better === 'same' ? 'You rated them about the same.' :
+        `You preferred the ${sides(d)[ans.better === 'A' ? 0 : 1] === 'off' ? 'official translation' : 'machine'}.`;
+      const spot = ans.machine === 'unsure' ? 'You could not tell which was the machine.' :
+        (sides(d)[ans.machine === 'A' ? 0 : 1] === 'mt' ? 'You spotted the machine.' : 'You took the official translation for the machine.');
+      verdict = `<div class="verdict ui">${pref} ${spot}</div>`;
+    }
+    return `<section class="item">
+      <h2>${d.n}. <a href="${d.url}" target="_blank" rel="noopener">${esc(d.case)}</a> (${d.year}), § ${d.para}</h2>
+      <div class="meta ui">${st.revealed && d.translator ? 'Official translation by: ' + esc(d.translator) : '&nbsp;'}</div>
+      <div class="en">${esc(d.en)}</div>
+      <div class="pair">${box('A', a)}${box('B', b)}</div>
+      <div class="qs ui">
+        <span>Which reads better as Polish legal text?</span>${opts(d.n, 'better', [['A', 'A'], ['B', 'B'], ['same', 'About the same']])}
+        <span>Which one did a machine write?</span>${opts(d.n, 'machine', [['A', 'A'], ['B', 'B'], ['unsure', 'Can’t tell']])}
+        <span>A mistake you noticed (optional)</span><input type="text" data-n="${d.n}" value="${esc(ans.note || '')}"${st.revealed ? ' disabled' : ''}>
+      </div>${verdict}${st.revealed && d.note ? `<div class="note ui">${esc(d.note)}</div>` : ''}
+    </section>`;
+  }).join('');
+  const r = rated();
+  $('#count').textContent = `${r} of ${DATA.length} rated`;
+  $('#reveal').disabled = st.revealed || r < 6;
+  $('#reveal').textContent = st.revealed ? 'Revealed' : (r < 6 ? `Reveal (rate ${6 - r} more)` : 'Reveal');
+  $('#copy').hidden = !st.revealed;
+  $('#group').value = st.group;
+  if (st.revealed) summary();
+}
+
+function outcome(d) {
+  const a = st.ans[d.n] || {};
+  if (!a.better || !a.machine) return null;
+  const pick = x => sides(d)[x === 'A' ? 0 : 1];
+  return {
+    preferred: a.better === 'same' ? 'same' : (pick(a.better) === 'off' ? 'official' : 'machine'),
+    spotted: a.machine === 'unsure' ? "can't tell" : (pick(a.machine) === 'mt' ? 'yes' : 'no'),
+    note: (a.note || '').replace(/[\t\n]+/g, ' ').trim(),
+  };
+}
+
+function summary() {
+  const done = DATA.map(d => [d, outcome(d)]).filter(x => x[1]);
+  const n = done.length, c = k => v => done.filter(x => x[1][k] === v).length;
+  const box = $('#summary');
+  box.hidden = false;
+  box.innerHTML = `<b>Your result (${n} paragraphs)</b><br>
+    You preferred the official translation ${c('preferred')('official')} times, the machine ${c('preferred')('machine')} times, and saw no difference ${c('preferred')('same')} times.<br>
+    You spotted the machine ${c('spotted')('yes')} times out of ${n}; you were wrong ${c('spotted')('no')} times and could not tell ${c('spotted')("can't tell")} times.<br>
+    Paste your results into the Translations tab of the Board: click “Copy my results for the Board”, then click cell A of the first empty row and paste.`;
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-q]');
+  if (!b || st.revealed) return;
+  const n = b.dataset.n;
+  st.ans[n] = Object.assign(st.ans[n] || {}, { [b.dataset.q]: b.dataset.v });
+  save(); render();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'group') { st.group = e.target.value; save(); return; }
+  const n = e.target.dataset && e.target.dataset.n;
+  if (n) { st.ans[n] = Object.assign(st.ans[n] || {}, { note: e.target.value }); save(); }
+});
+$('#reveal').onclick = () => {
+  if (!confirm('After the reveal you cannot change your answers. Reveal now?')) return;
+  st.revealed = true; save(); render(); window.scrollTo(0, 0);
+};
+$('#copy').onclick = async () => {
+  const rows = DATA.map(d => [d, outcome(d)]).filter(x => x[1])
+    .map(([d, o]) => [st.group || '?', d.n, `${d.case}, § ${d.para}`, o.preferred, o.spotted, o.note].join('\t'));
+  await navigator.clipboard.writeText(rows.join('\n'));
+  $('#copy').textContent = `Copied ${rows.length} rows`;
+};
+render();
+</script>
+</body>
+</html>
